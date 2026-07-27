@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>夕食ブルペン</title>
+  <style>
+    :root {
+      /* カラーパレット：クラシカル・スポーツ新聞/名鑑風 */
+      --navy: #18243a;
+      --navy-light: #2c3e5d;
+      --ivory: #f7f3e9;
+      --paper: #fffdf8;
+      --burgundy: #8b2f35;
+      --burgundy-hover: #722429;
+      --gold: #b38a45;
+      --text: #252525;
+      --muted: #77736c;
+      --line: #ded8cc;
+      --line-light: #ece7dc;
+      
+      --badge-1gun-bg: #e6f2e6;
+      --badge-1gun-text: #1b5e20;
+      --badge-2gun-bg: #fff3e0;
+      --badge-2gun-text: #e65100;
+      --badge-del-bg: #f5f5f5;
+      --badge-del-text: #616161;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "メイリオ", sans-serif; }
+    
+    body {
+      background-color: var(--ivory);
+      color: var(--text);
+      padding-bottom: 75px;
+      max-width: 600px;
+      margin: 0 auto;
+      min-height: 100vh;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+    }
+
+    header {
+      background: var(--navy);
+      color: var(--ivory);
+      padding: 0.9rem 1rem;
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.15rem;
+      letter-spacing: 0.05em;
+      border-bottom: 3px solid var(--gold);
+    }
+    
+    .container { padding: 0.9rem; }
+    
+    /* ボックス & 枠線表現 */
+    .section-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: var(--navy);
+      margin-bottom: 0.6rem;
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 0.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* ボタンデザイン */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 1rem;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+      margin-bottom: 0.4rem;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .btn-main {
+      background: var(--burgundy);
+      color: #ffffff;
+      font-size: 1.1rem;
+      padding: 1rem;
+      border-color: var(--burgundy);
+    }
+    .btn-main:active { background: var(--burgundy-hover); }
+
+    .btn-primary { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+    .btn-primary:active { background: var(--navy-light); }
+
+    .btn-secondary { background: var(--paper); color: var(--navy); border-color: var(--line); }
+    .btn-secondary:active { background: var(--ivory); }
+
+    .btn-outline { background: transparent; border-color: var(--line); color: var(--text); }
+    .btn-outline:active { background: var(--line-light); }
+
+    .btn-danger-text {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0.2rem 0.4rem;
+      width: auto;
+      margin-bottom: 0;
+    }
+    .btn-danger-text:hover { color: var(--burgundy); }
+
+    .btn-sm { padding: 0.35rem 0.6rem; font-size: 0.8rem; width: auto; margin-bottom: 0; }
+    .btn-group { display: flex; gap: 0.4rem; margin-top: 0.4rem; }
+
+    /* バッジ & タグ (シンプル表示) */
+    .tag-group { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.3rem 0; }
+    .tag {
+      padding: 0.15rem 0.45rem;
+      border-radius: 3px;
+      font-size: 0.75rem;
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+    
+    .badge { padding: 0.1rem 0.4rem; border-radius: 2px; font-size: 0.7rem; font-weight: bold; }
+    .badge-1gun { background: var(--badge-1gun-bg); color: var(--badge-1gun-text); }
+    .badge-2gun { background: var(--badge-2gun-bg); color: var(--badge-2gun-text); }
+    .badge-del { background: var(--badge-del-bg); color: var(--badge-del-text); }
+
+    /* コンパクトリストスタイル (ブルペン・検索共通) */
+    .compact-list { display: flex; flex-direction: column; }
+    .compact-item {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: 0.75rem 0.4rem;
+    }
+    .compact-item:last-child { border-bottom: none; }
+    
+    .compact-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.2rem;
+    }
+    .compact-title {
+      font-weight: bold;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+    .compact-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+    .compact-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+    }
+
+    /* ガチャ・詳細用カード */
+    .detail-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 1rem;
+      margin-bottom: 0.8rem;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.4rem;
+      background: var(--ivory);
+      border: 1px solid var(--line-light);
+      padding: 0.5rem;
+      font-size: 0.8rem;
+      margin: 0.5rem 0;
+    }
+    .comment-box {
+      background: var(--paper);
+      border-left: 3px solid var(--navy);
+      padding: 0.5rem 0.7rem;
+      font-size: 0.85rem;
+      margin: 0.6rem 0;
+      white-space: pre-wrap;
+      line-height: 1.4;
+    }
+
+    /* フォーム */
+    .form-group { margin-bottom: 0.8rem; }
+    .form-group label { display: block; font-weight: bold; margin-bottom: 0.25rem; font-size: 0.85rem; color: var(--navy); }
+    .form-control {
+      width: 100%;
+      padding: 0.5rem;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 3px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+    textarea.form-control { height: 80px; resize: vertical; }
+    
+    .checkbox-group { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 0.3rem 0.6rem;
+      border-radius: 3px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .checkbox-label input:checked + span { font-weight: bold; color: var(--navy); }
+
+    /* ボトムナビゲーション */
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--navy);
+      border-top: 2px solid var(--gold);
+      display: flex;
+      justify-content: space-around;
+      padding: 0.4rem 0;
+      z-index: 100;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.7rem;
+      color: var(--ivory);
+      opacity: 0.7;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      background: none;
+      flex: 1;
+    }
+    .nav-item.active { opacity: 1; font-weight: bold; color: #ffffff; }
+    .nav-icon { font-size: 1.1rem; margin-bottom: 0.1rem; }
+
+    /* カレンダー・履歴 */
+    .history-list { display: flex; flex-direction: column; gap: 0.4rem; }
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--paper);
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+    }
+    .history-date { font-weight: bold; width: 95px; font-size: 0.82rem; color: var(--navy); }
+    .history-content { flex: 1; font-size: 0.9rem; }
+
+    /* モーダル */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem;
+    }
+    .modal.active { display: flex; }
+    .modal-content {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>夕食ブルペン</header>
+
+  <div class="container" id="app-container">
+    <!-- コンテンツ挿入領域 -->
+  </div>
+
+  <nav>
+    <button class="nav-item active" onclick="router('home')"><span class="nav-icon">⚾️</span>ホーム</button>
+    <button class="nav-item" onclick="router('search')"><span class="nav-icon">🔍</span>食材検索</button>
+    <button class="nav-item" onclick="router('bullpen')"><span class="nav-icon">📋</span>ブルペン</button>
+    <button class="nav-item" onclick="router('history')"><span class="nav-icon">📅</span>登板記録</button>
+  </nav>
+
+  <!-- 詳細・編集用モーダル -->
+  <div class="modal" id="modal">
+    <div class="modal-content" id="modal-content"></div>
+  </div>
+
+<script>
+// --- 初期データ (夕食ブルペン_初期選手登録) ---
+const INITIAL_PLAYERS = [
+  { player_id: "P001", player_name: "季節魚バタポン", protein_tags: ["白身魚"], vegetable_tags: [], seasoning_tags: ["ポン酢", "バター"], reporter_comment: "1. 魚に塩こしょうを振り粉をまぶす\n2. バターで両面カリッと焼く\n3. ポン酢を回しかけて完成", freezable: "不可", workload: "軽い", cooking_time: 15, child_friendly: "可", roster_status: "一軍" },
+  { player_id: "P002", player_name: "巻かないロールキャベツ", protein_tags: ["豚ひき肉"], vegetable_tags: ["キャベツ", "玉ねぎ"], seasoning_tags: ["コンソメ"], reporter_comment: "1. キャベツとひき肉種を交互に鍋に重ねる\n2. コンソメスープを入れて煮込む\n3. 切り分けて盛り付ける", freezable: "可", workload: "普通", cooking_time: 30, child_friendly: "可", roster_status: "一軍" },
+  { player_id: "P003", player_name: "ちゃんちゃん焼き", protein_tags: ["鮭"], vegetable_tags: ["キャベツ", "玉ねぎ", "にんじん"], seasoning_tags: ["味噌", "バター"], reporter_comment: "1. 野菜を切ってホットプレートに敷く\n2. 鮭をのせて味噌ダレをかける\n3. 蓋をして蒸し焼きにする", freezable: "不可", workload: "軽い", cooking_time: 20, child_friendly: "可", roster_status: "一軍" },
+  { player_id: "P004", player_name: "水菜ツナパスタ", protein_tags: ["ツナ"], vegetable_tags: ["水菜"], seasoning_tags: ["醤油", "白だし"], reporter_comment: "1. パスタを茹でる\n2. ボウルでツナ・白だし・醤油を混ぜる\n3. 茹でたパスタと生の水菜を和える", freezable: "不可", workload: "敗戦処理", cooking_time: 10, child_friendly: "可", roster_status: "一軍" },
+  { player_id: "P005", player_name: "新玉ねぎと鶏ももの白だし煮", protein_tags: ["鶏もも"], vegetable_tags: ["玉ねぎ"], seasoning_tags: ["白だし"], reporter_comment: "1. 鶏肉とくし形玉ねぎを鍋に入れる\n2. 白だしと水を加えて落とし蓋で煮る\n3. 玉ねぎが柔らかくなったら完成", freezable: "可", workload: "軽い", cooking_time: 20, child_friendly: "可", roster_status: "一軍" },
+  { player_id: "P006", player_name: "セロリと手羽元のポトフ", protein_tags: ["鶏肉"], vegetable_tags: ["セロリ", "玉ねぎ", "にんじん"], seasoning_tags: ["コンソメ"], reporter_comment: "1. 具材を大きめに切る\n2. 鍋に材料と水、コンソメを入れる\n3. 弱火でじっくり煮込む", freezable: "可", workload: "普通", cooking_time: 40, child_friendly: "要取り分け", roster_status: "一軍" },
+  { player_id: "P007", player_name: "ドライカレー風", protein_tags: ["豚ひき肉"], vegetable_tags: ["玉ねぎ", "にんじん"], seasoning_tags: ["カレー"], reporter_comment: "1. みじん切り野菜とひき肉を炒める\n2. カレールーと調味料を加える\n3. 水分が飛ぶまで炒め煮にする", freezable: "可", workload: "普通", cooking_time: 20, child_friendly: "要取り分け", roster_status: "一軍" },
+  { player_id: "P008", player_name: "にんじんジュースカレー", protein_tags: ["豚こま"], vegetable_tags: ["にんじん", "玉ねぎ"], seasoning_tags: ["カレー"], reporter_comment: "1. 具材を炒める\n2. 水の代わりにキャロットジュースを入れる\n3. ルーを溶かして軽く煮込む", freezable: "可", workload: "普通", cooking_time: 25, child_friendly: "可", roster_status: "一軍" },
+  { player_id: "P009", player_name: "ジンギスカンともやし", protein_tags: ["ラム"], vegetable_tags: ["もやし", "キャベツ"], seasoning_tags: ["醤油"], reporter_comment: "1. フライパンを強火で熱する\n2. ラム肉と大量のもやしを炒める\n3. 甘辛タレを回しかける", freezable: "不可", workload: "敗戦処理", cooking_time: 10, child_friendly: "可", roster_status: "一軍" },
+  { player_id: "P010", player_name: "豚トマチン炒め", protein_tags: ["豚こま", "卵"], vegetable_tags: ["トマト"], seasoning_tags: ["中華"], reporter_comment: "1. 卵を半熟に炒めて取り出す\n2. 豚肉とトマトを炒める\n3. 中華だしで味付けし卵を戻す", freezable: "不可", workload: "軽い", cooking_time: 10, child_friendly: "可", roster_status: "一軍" }
+];
+
+// --- HTMLエスケープ処理 (セキュリティ対策) ---
+function escapeHTML(str) {
+  if (typeof str !== 'string') return str;
+  return str.replace(/[&<>"']/g, function(match) {
+    const escapeMap = {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    };
+    return escapeMap[match];
+  });
+}
+
+// --- ローカルストレージ管理 ---
+const DB = {
+  getPlayers: () => JSON.parse(localStorage.getItem("sb_players")) || [],
+  setPlayers: (data) => localStorage.setItem("sb_players", JSON.stringify(data)),
+  getHistory: () => JSON.parse(localStorage.getItem("sb_history")) || [],
+  setHistory: (data) => localStorage.setItem("sb_history", JSON.stringify(data)),
+  getSchedule: () => JSON.parse(localStorage.getItem("sb_schedule")) || null,
+  setSchedule: (data) => localStorage.setItem("sb_schedule", JSON.stringify(data)),
+  clearSchedule: () => localStorage.removeItem("sb_schedule"),
+  init: () => {
+    if (!localStorage.getItem("sb_players")) {
+      DB.setPlayers(INITIAL_PLAYERS);
+    }
+  }
+};
+
+DB.init();
+
+// --- 日付ヘルパー関数 (暦日判定対応) ---
+const formatDate = (dateObj) => {
+  const d = new Date(dateObj);
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
+const getTodayStr = () => formatDate(new Date());
+
+const getDayOfWeek = (dateStr) => {
+  const days = ['日', '月', '火', '水', '木', '金', '土'];
+  return days[new Date(dateStr.replace(/-/g, '/')).getDay()];
+};
+
+// 最終登板日の取得 (例: "7月20日" または "登板なし")
+const getLastAppearanceText = (playerId) => {
+  const history = DB.getHistory().filter(h => h.player_id === playerId);
+  if (history.length === 0) return "登板なし";
+  history.sort((a,b) => new Date(b.appearance_date.replace(/-/g, '/')) - new Date(a.appearance_date.replace(/-/g, '/')));
+  const lastDate = history[0].appearance_date;
+  const [y, m, d] = lastDate.split('-');
+  return `${parseInt(m)}月${parseInt(d)}日`;
+};
+
+// 最終登板日(YYYY-MM-DD)の取得
+const getLastAppearanceDate = (playerId) => {
+  const history = DB.getHistory().filter(h => h.player_id === playerId);
+  if (history.length === 0) return null;
+  history.sort((a,b) => new Date(b.appearance_date.replace(/-/g, '/')) - new Date(a.appearance_date.replace(/-/g, '/')));
+  return history[0].appearance_date;
+};
+
+// 直近14日間の登板回数
+const getRecentCount = (playerId, days = 14) => {
+  const history = DB.getHistory().filter(h => h.player_id === playerId);
+  const today = new Date(getTodayStr().replace(/-/g, '/'));
+  const limitDate = new Date(today);
+  limitDate.setDate(today.getDate() - (days - 1));
+  
+  return history.filter(h => new Date(h.appearance_date.replace(/-/g, '/')) >= limitDate).length;
+};
+
+// 登板記録の追加
+const addAppearance = (playerId, dateStr = getTodayStr()) => {
+  const history = DB.getHistory();
+  const player = DB.getPlayers().find(p => p.player_id === playerId);
+  
+  const exists = history.some(h => h.player_id === playerId && h.appearance_date === dateStr);
+  if (exists) {
+    if (!confirm(`${dateStr} に「${player.player_name}」は既に登板記録があります。追加しますか？`)) {
+      return;
+    }
+  }
+
+  const newRecord = {
+    appearance_id: "APP_" + Date.now(),
+    appearance_date: dateStr,
+    player_id: playerId,
+    created_at: new Date().toISOString()
+  };
+  
+  history.push(newRecord);
+  DB.setHistory(history);
+
+  // 当日の登板予定をクリア（予定だったものを登録した場合）
+  const schedule = DB.getSchedule();
+  if (schedule && schedule.player_id === playerId && schedule.date === dateStr) {
+    DB.clearSchedule();
+  }
+
+  alert(`「${player.player_name}」の登板（${dateStr}）を記録しました。`);
+};
+
+// --- アプリケーション状態 ---
+let state = {
+  currentView: 'home',
+  searchSelected: { protein: [], vegetable: [], seasoning: [] },
+  bullpenSort: 'name',
+  bullpenFilterStatus: '一軍'
+};
+
+// ルーティング
+function router(view, params = {}) {
+  state.currentView = view;
+  
+  document.querySelectorAll('nav .nav-item').forEach((el, idx) => {
+    const views = ['home', 'search', 'bullpen', 'history'];
+    if(views[idx] === view) el.classList.add('active');
+    else el.classList.remove('active');
+  });
+
+  const app = document.getElementById("app-container");
+  app.innerHTML = "";
+
+  switch(view) {
+    case 'home': renderHome(app); break;
+    case 'gacha': renderGacha(app, params.excludeId); break;
+    case 'search': renderSearch(app); break;
+    case 'bullpen': renderBullpen(app); break;
+    case 'history': renderHistory(app); break;
+    default: renderHome(app);
+  }
+  window.scrollTo(0,0);
+}
+
+// --- 画面描画 ---
+
+// 1. ホーム画面
+function renderHome(app) {
+  const schedule = DB.getSchedule();
+  const todayStr = getTodayStr();
+  let scheduleHtml = '';
+
+  // 本日の登板予定がある場合
+  if (schedule && schedule.date === todayStr) {
+    const player = DB.getPlayers().find(p => p.player_id === schedule.player_id);
+    if (player) {
+      scheduleHtml = `
+        <div class="section-box" style="border-color: var(--gold); background: #fffdf5;">
+          <div class="section-title" style="color: var(--burgundy); border-bottom-color: var(--gold);">
+            本日の登板予定
+          </div>
+          <div style="font-size: 1.1rem; font-weight: bold; margin: 0.4rem 0;">
+            ${escapeHTML(player.player_name)}
+          </div>
+          <div class="btn-group" style="margin-top: 0.6rem;">
+            <button class="btn btn-primary btn-sm" onclick="addAppearance('${player.player_id}'); router('home');">今日作った</button>
+            <button class="btn btn-outline btn-sm" onclick="router('gacha')">変更する</button>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  const players = DB.getPlayers();
+  const count1 = players.filter(p => p.roster_status === '一軍').length;
+  const count2 = players.filter(p => p.roster_status === '二軍').length;
+  const countDel = players.filter(p => p.roster_status === '登録抹消').length;
+
+  app.innerHTML = `
+    ${scheduleHtml}
+
+    <div style="margin: 1rem 0 1.2rem 0; text-align: center;">
+      <button class="btn btn-main" onclick="router('gacha')">
+        🎲 誰でもいいから登板して
+      </button>
+      <p style="font-size: 0.78rem; color: var(--muted); margin-top: 0.35rem;">
+        一軍登録の中から本日の献立をランダム抽選
+      </p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+      <button class="btn btn-secondary" onclick="router('search')">食材から探す</button>
+      <button class="btn btn-secondary" onclick="router('bullpen')">ブルペンを見る</button>
+      <button class="btn btn-secondary" onclick="router('history')">登板記録</button>
+      <button class="btn btn-outline" onclick="openPlayerForm()" style="margin-top: 0.4rem;">＋ 選手を登録する</button>
+    </div>
+
+    <div style="margin-top: 1.5rem; text-align: center; font-size: 0.8rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 0.8rem;">
+      一軍: <strong>${count1}</strong> / 二軍: <strong>${count2}</strong> / 抹消: <strong>${countDel}</strong>
+    </div>
+  `;
+}
+
+// 2. ガチャ結果画面
+function renderGacha(app, excludeId = null) {
+  const players = DB.getPlayers().filter(p => p.roster_status === '一軍');
+  const todayStr = getTodayStr();
+  
+  // 暦日で直近3日以内（今日・昨日・一昨日の登板）を除外
+  const todayDate = new Date(todayStr.replace(/-/g, '/'));
+  
+  let candidates = players.filter(p => {
+    const lastDateStr = getLastAppearanceDate(p.player_id);
+    if (!lastDateStr) return true; // 登板記録がない場合は対象
+    
+    const lastDate = new Date(lastDateStr.replace(/-/g, '/'));
+    const diffTime = todayDate.getTime() - lastDate.getTime();
+    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+    
+    return diffDays >= 3; // 3日以上前ならOK（0日, 1日, 2日前は除外）
+  });
+
+  // 再抽選時の直前除外
+  if (excludeId) {
+    candidates = candidates.filter(p => p.player_id !== excludeId);
+  }
+
+  if (candidates.length === 0) {
+    app.innerHTML = `
+      <div class="section-box" style="text-align:center; padding: 1.5rem 1rem;">
+        <div style="font-weight:bold; font-size:1rem; margin-bottom:0.5rem;">登板可能な選手がいません</div>
+        <p style="font-size:0.82rem; color:var(--muted); margin-bottom: 1rem;">
+          直近3日以内に全選手が登板しているか、一軍選手が登録されていません。
+        </p>
+        <button class="btn btn-primary" onclick="router('bullpen')">ブルペンを確認する</button>
+      </div>
+    `;
+    return;
+  }
+
+  // 重み付け選抜
+  const weighted = [];
+  candidates.forEach(p => {
+    const recentCnt = getRecentCount(p.player_id, 14);
+    const lastDateStr = getLastAppearanceDate(p.player_id);
+    let weight = 10;
+    
+    if (!lastDateStr) weight = 20; // 新規・未登板を優先
+    else if (recentCnt >= 2) weight = 2; // 直近2週間で2回以上は確率を下げる
+    
+    for (let i = 0; i < weight; i++) {
+      weighted.push(p);
+    }
+  });
+
+  const selected = weighted[Math.floor(Math.random() * weighted.length)];
+  const lastAppText = getLastAppearanceText(selected.player_id);
+  const recent14 = getRecentCount(selected.player_id, 14);
+
+  const allTags = [
+    ...(selected.protein_tags||[]).map(t => `魚肉:${t}`),
+    ...(selected.vegetable_tags||[]).map(t => `野菜:${t}`),
+    ...(selected.seasoning_tags||[]).map(t => `味付:${t}`)
+  ];
+
+  app.innerHTML = `
+    <div style="text-align:center; font-size:0.85rem; color:var(--muted); margin-bottom:0.5rem;">
+      本日のおすすめ投手
+    </div>
+
+    <div class="detail-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+        <h2 style="font-size:1.2rem; color:var(--navy);">${escapeHTML(selected.player_name)}</h2>
+        <span class="badge badge-1gun">${selected.roster_status}</span>
+      </div>
+
+      <div class="tag-group">
+        ${allTags.map(t => `<span class="tag">${escapeHTML(t)}</span>`).join('')}
+      </div>
+
+      ${selected.reporter_comment ? `
+        <div class="comment-box">
+          <div style="font-size:0.75rem; font-weight:bold; color:var(--muted); margin-bottom:0.2rem;">番記者コメント</div>
+          ${escapeHTML(selected.reporter_comment)}
+        </div>
+      ` : ''}
+
+      <div class="meta-grid">
+        <div>登板負荷: <strong>${escapeHTML(selected.workload||'普通')}</strong></div>
+        <div>調理時間: <strong>${selected.cooking_time ? selected.cooking_time+'分' : '未設定'}</strong></div>
+        <div>冷凍可否: <strong>${escapeHTML(selected.freezable||'不可')}</strong></div>
+        <div>子ども共用: <strong>${escapeHTML(selected.child_friendly||'可')}</strong></div>
+        <div>前回登板: <strong>${lastAppText}</strong></div>
+        <div>直近2週間: <strong>${recent14}回</strong></div>
+      </div>
+    </div>
+
+    <button class="btn btn-main" onclick="setAsSchedule('${selected.player_id}')">
+      これにする（本日の登板予定にセット）
+    </button>
+    <button class="btn btn-primary" onclick="addAppearance('${selected.player_id}'); router('home');">
+      今日作った
+    </button>
+
+    <div class="btn-group">
+      <button class="btn btn-outline" onclick="router('gacha', {excludeId: '${selected.player_id}'})">もう一回</button>
+      <button class="btn btn-outline" onclick="router('gacha', {excludeId: '${selected.player_id}'})">今日は無理</button>
+    </div>
+  `;
+}
+
+// 当日の登板予定にセットする
+function setAsSchedule(playerId) {
+  DB.setSchedule({
+    player_id: playerId,
+    date: getTodayStr()
+  });
+  alert("本日の登板予定に設定しました。");
+  router('home');
+}
+
+// 3. 食材検索画面
+function renderSearch(app) {
+  const players = DB.getPlayers().filter(p => p.roster_status === '一軍');
+  
+  // タグ一覧抽出
+  const tags = { protein: new Set(), vegetable: new Set(), seasoning: new Set() };
+  players.forEach(p => {
+    (p.protein_tags||[]).forEach(t => tags.protein.add(t));
+    (p.vegetable_tags||[]).forEach(t => tags.vegetable.add(t));
+    (p.seasoning_tags||[]).forEach(t => tags.seasoning.add(t));
+  });
+
+  const renderTagCheckboxes = (category) => {
+    const tagArray = Array.from(tags[category]);
+    if (tagArray.length === 0) return `<div style="font-size:0.75rem; color:var(--muted);">選択可能なタグがありません</div>`;
+    
+    return tagArray.map(t => {
+      const checked = state.searchSelected[category].includes(t) ? 'checked' : '';
+      return `
+        <label class="checkbox-label">
+          <input type="checkbox" ${checked} onchange="toggleSearchTag('${category}', '${escapeHTML(t)}')">
+          <span>${escapeHTML(t)}</span>
+        </label>
+      `;
+    }).join('');
+  };
+
+  const hasFilter = state.searchSelected.protein.length > 0 ||
+                    state.searchSelected.vegetable.length > 0 ||
+                    state.searchSelected.seasoning.length > 0;
+
+  let resultHtml = '';
+
+  if (!hasFilter) {
+    resultHtml = `
+      <div style="text-align:center; padding: 2rem 1rem; color: var(--muted); font-size:0.85rem;">
+        食材や味付けを選択してください
+      </div>
+    `;
+  } else {
+    // 検索フィルタリング (OR内括、AND間括)
+    const filtered = players.filter(p => {
+      const matchCat = (catKey, playerTags) => {
+        const sel = state.searchSelected[catKey];
+        if (sel.length === 0) return true;
+        return sel.some(tag => (playerTags||[]).includes(tag));
+      };
+      return matchCat('protein', p.protein_tags) &&
+             matchCat('vegetable', p.vegetable_tags) &&
+             matchCat('seasoning', p.seasoning_tags);
+    });
+
+    if (filtered.length === 0) {
+      resultHtml = `
+        <div style="text-align:center; padding: 2rem 1rem; color: var(--muted); font-size:0.85rem;">
+          該当する料理が見つかりませんでした
+        </div>
+      `;
+    } else {
+      resultHtml = `
+        <div style="font-size:0.8rem; font-weight:bold; color:var(--navy); margin-bottom:0.4rem;">
+          検索結果 (${filtered.length}件)
+        </div>
+        <div class="compact-list">
+          ${filtered.map(p => renderCompactItem(p)).join('')}
+        </div>
+      `;
+    }
+  }
+
+  app.innerHTML = `
+    <div class="section-box">
+      <div class="section-title">
+        <span>食材・味付け検索</span>
+        ${hasFilter ? `<button class="btn btn-outline btn-sm" onclick="clearSearchFilter()">条件クリア</button>` : ''}
+      </div>
+      
+      <div style="margin-bottom: 0.6rem;">
+        <div style="font-size:0.8rem; font-weight:bold; margin-bottom:0.25rem; color:var(--muted);">魚肉・メイン</div>
+        <div class="checkbox-group">${renderTagCheckboxes('protein')}</div>
+      </div>
+      
+      <div style="margin-bottom: 0.6rem;">
+        <div style="font-size:0.8rem; font-weight:bold; margin-bottom:0.25rem; color:var(--muted);">野菜</div>
+        <div class="checkbox-group">${renderTagCheckboxes('vegetable')}</div>
+      </div>
+
+      <div style="margin-bottom: 0.4rem;">
+        <div style="font-size:0.8rem; font-weight:bold; margin-bottom:0.25rem; color:var(--muted);">味付け・系統</div>
+        <div class="checkbox-group">${renderTagCheckboxes('seasoning')}</div>
+      </div>
+    </div>
+
+    ${resultHtml}
+  `;
+}
+
+function toggleSearchTag(category, tag) {
+  const idx = state.searchSelected[category].indexOf(tag);
+  if (idx > -1) state.searchSelected[category].splice(idx, 1);
+  else state.searchSelected[category].push(tag);
+  router('search');
+}
+
+function clearSearchFilter() {
+  state.searchSelected = { protein: [], vegetable: [], seasoning: [] };
+  router('search');
+}
+
+// 4. ブルペン一覧画面
+function renderBullpen(app) {
+  let players = DB.getPlayers();
+  
+  players = players.filter(p => p.roster_status === state.bullpenFilterStatus);
+
+  if (state.bullpenSort === 'name') {
+    players.sort((a,b) => a.player_name.localeCompare(b.player_name, 'ja'));
+  } else if (state.bullpenSort === 'last_date') {
+    players.sort((a,b) => {
+      const dA = getLastAppearanceDate(a.player_id);
+      const dB = getLastAppearanceDate(b.player_id);
+      if (!dA) return -1;
+      if (!dB) return 1;
+      return new Date(dA.replace(/-/g, '/')) - new Date(dB.replace(/-/g, '/'));
+    });
+  }
+
+  app.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
+      <div style="display:flex; gap:0.25rem;">
+        <button class="btn btn-sm ${state.bullpenFilterStatus==='一軍'?'btn-primary':'btn-outline'}" onclick="setBullpenFilter('一軍')">一軍</button>
+        <button class="btn btn-sm ${state.bullpenFilterStatus==='二軍'?'btn-primary':'btn-outline'}" onclick="setBullpenFilter('二軍')">二軍</button>
+        <button class="btn btn-sm ${state.bullpenFilterStatus==='登録抹消'?'btn-primary':'btn-outline'}" onclick="setBullpenFilter('登録抹消')">登録抹消</button>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="openPlayerForm()">＋ 選手登録</button>
+    </div>
+
+    <div style="display:flex; justify-content:flex-end; align-items:center; gap:0.4rem; margin-bottom:0.6rem; font-size:0.75rem; color:var(--muted);">
+      <span>並び順:</span>
+      <select onchange="setBullpenSort(this.value)" style="padding:0.15rem 0.3rem; border:1px solid var(--line); border-radius:3px; background:var(--paper);">
+        <option value="name" ${state.bullpenSort==='name'?'selected':''}>選手名順</option>
+        <option value="last_date" ${state.bullpenSort==='last_date'?'selected':''}>登板が古い順</option>
+      </select>
+    </div>
+
+    <div class="compact-list" style="border-top: 1px solid var(--line);">
+      ${players.length === 0 ? '<div style="padding:1.5rem; text-align:center; color:var(--muted); font-size:0.85rem;">選手が登録されていません</div>' : ''}
+      ${players.map(p => renderCompactItem(p)).join('')}
+    </div>
+  `;
+}
+
+function setBullpenFilter(status) { state.bullpenFilterStatus = status; router('bullpen'); }
+function setBullpenSort(sort) { state.bullpenSort = sort; router('bullpen'); }
+
+// コンパクトリストアイテム描画 (共通)
+function renderCompactItem(player) {
+  const lastAppText = getLastAppearanceText(player.player_id);
+  
+  // タグは最大3件まで表示、超過分は「ほかN件」
+  const allTags = [
+    ...(player.protein_tags||[]),
+    ...(player.vegetable_tags||[]),
+    ...(player.seasoning_tags||[])
+  ];
+  
+  let tagDisplay = '';
+  if (allTags.length > 0) {
+    const mainTags = allTags.slice(0, 3).map(t => escapeHTML(t)).join(' ');
+    const extraCount = allTags.length - 3;
+    tagDisplay = mainTags + (extraCount > 0 ? ` ほか${extraCount}件` : '');
+  } else {
+    tagDisplay = 'タグなし';
+  }
+
+  const badgeClass = player.roster_status === '一軍' ? 'badge-1gun' : player.roster_status === '二軍' ? 'badge-2gun' : 'badge-del';
+
+  return `
+    <div class="compact-item">
+      <div class="compact-header">
+        <span class="compact-title">${escapeHTML(player.player_name)}</span>
+        <span class="badge ${badgeClass}">${player.roster_status}</span>
+      </div>
+      <div style="font-size:0.8rem; color:var(--text); margin: 0.15rem 0;">
+        ${tagDisplay}
+      </div>
+      <div class="compact-meta">
+        ${escapeHTML(player.workload||'普通')} ・ ${player.cooking_time ? player.cooking_time+'分' : '時間未指定'} 前回登板: ${lastAppText}
+      </div>
+      <div class="compact-actions">
+        <button class="btn btn-primary btn-sm" onclick="addAppearance('${player.player_id}')">今日作った</button>
+        <button class="btn btn-outline btn-sm" onclick="openPlayerDetail('${player.player_id}')">詳細</button>
+      </div>
+    </div>
+  `;
+}
+
+// 5. 登板記録画面
+function renderHistory(app) {
+  const history = DB.getHistory();
+  const players = DB.getPlayers();
+  
+  const dates = [];
+  const today = new Date();
+  for (let i = 0; i < 14; i++) {
+    const d = new Date();
+    d.setDate(today.getDate() - i);
+    dates.push(formatDate(d));
+  }
+
+  app.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
+      <h2 style="font-size:1rem; color:var(--navy);">直近14日間の登板記録</h2>
+      <button class="btn btn-outline btn-sm" onclick="openPastRecordModal()">＋ 過去の日付で登録</button>
+    </div>
+
+    <div class="history-list">
+      ${dates.map(dateStr => {
+        const records = history.filter(h => h.appearance_date === dateStr);
+        const dayOfWeek = getDayOfWeek(dateStr);
+        const isToday = dateStr === getTodayStr();
+        const [y, m, d] = dateStr.split('-');
+
+        return `
+          <div class="history-item" style="${isToday ? 'border-color: var(--navy); background:#f0f4f9;' : ''}">
+            <div class="history-date">
+              ${parseInt(m)}月${parseInt(d)}日 (${dayOfWeek})
+              ${isToday ? '<br><span class="badge badge-1gun" style="font-size:0.65rem;">本日</span>' : ''}
+            </div>
+            <div class="history-content">
+              ${records.length === 0 ? '<span style="color:var(--muted); font-size:0.8rem;">登板なし</span>' : ''}
+              ${records.map(r => {
+                const p = players.find(player => player.player_id === r.player_id);
+                if (!p) return '<div style="font-size:0.8rem; color:var(--muted);">抹消された選手</div>';
+                return `
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.2rem;">
+                    <strong style="cursor:pointer; color:var(--navy);" onclick="openPlayerDetail('${p.player_id}')">${escapeHTML(p.player_name)}</strong>
+                    <button class="btn-danger-text" onclick="deleteHistory('${r.appearance_id}')">削除</button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function deleteHistory(appId) {
+  if (confirm("この登板記録を削除しますか？")) {
+    const history = DB.getHistory().filter(h => h.appearance_id !== appId);
+    DB.setHistory(history);
+    router('history');
+  }
+}
+
+// モーダル制御
+function closeModal() {
+  document.getElementById('modal').classList.remove('active');
+}
+
+// 選手詳細モーダル
+function openPlayerDetail(playerId) {
+  const p = DB.getPlayers().find(x => x.player_id === playerId);
+  if (!p) return;
+
+  const lastAppText = getLastAppearanceText(p.player_id);
+  const recent14 = getRecentCount(p.player_id, 14);
+
+  const content = document.getElementById('modal-content');
+  content.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
+      <h3 style="font-size:1.1rem; color:var(--navy);">${escapeHTML(p.player_name)}</h3>
+      <span class="badge ${p.roster_status==='一軍'?'badge-1gun':p.roster_status==='二軍'?'badge-2gun':'badge-del'}">${p.roster_status}</span>
+    </div>
+
+    <div class="tag-group" style="margin-bottom:0.6rem;">
+      ${(p.protein_tags||[]).map(t => `<span class="tag">魚肉:${escapeHTML(t)}</span>`).join('')}
+      ${(p.vegetable_tags||[]).map(t => `<span class="tag">野菜:${escapeHTML(t)}</span>`).join('')}
+      ${(p.seasoning_tags||[]).map(t => `<span class="tag">味付:${escapeHTML(t)}</span>`).join('')}
+    </div>
+
+    ${p.reporter_comment ? `
+      <div class="comment-box">
+        <div style="font-size:0.75rem; font-weight:bold; color:var(--muted); margin-bottom:0.2rem;">番記者コメント</div>
+        ${escapeHTML(p.reporter_comment)}
+      </div>
+    ` : ''}
+
+    <div class="meta-grid">
+      <div>登板負荷: <strong>${escapeHTML(p.workload||'普通')}</strong></div>
+      <div>調理時間: <strong>${p.cooking_time ? p.cooking_time+'分' : '未設定'}</strong></div>
+      <div>冷凍可否: <strong>${escapeHTML(p.freezable||'不可')}</strong></div>
+      <div>子ども共用: <strong>${escapeHTML(p.child_friendly||'可')}</strong></div>
+      <div>前回登板: <strong>${lastAppText}</strong></div>
+      <div>直近2週間: <strong>${recent14}回</strong></div>
+    </div>
+
+    <div style="margin-top: 1rem; display:flex; flex-direction:column; gap:0.4rem;">
+      <button class="btn btn-primary" onclick="addAppearance('${p.player_id}'); closeModal(); router(state.currentView);">今日作った</button>
+      <button class="btn btn-secondary" onclick="openPlayerForm('${p.player_id}')">選手情報を編集</button>
+      <button class="btn btn-outline" onclick="closeModal()">閉じる</button>
+    </div>
+  `;
+  document.getElementById('modal').classList.add('active');
+}
+
+// 選手登録・編集フォーム
+function openPlayerForm(playerId = null) {
+  const isEdit = !!playerId;
+  const p = isEdit ? DB.getPlayers().find(x => x.player_id === playerId) : {
+    player_id: "P_" + Date.now(),
+    player_name: "",
+    protein_tags: [], vegetable_tags: [], seasoning_tags: [],
+    reporter_comment: "", freezable: "不可", workload: "普通",
+    cooking_time: "", child_friendly: "可", roster_status: "一軍"
+  };
+
+  const content = document.getElementById('modal-content');
+  content.innerHTML = `
+    <h3 style="font-size:1.05rem; color:var(--navy); margin-bottom:0.8rem;">${isEdit ? '選手情報の編集' : '新規選手登録'}</h3>
+    <form onsubmit="savePlayerForm(event, '${p.player_id}', ${isEdit})">
+      <div class="form-group">
+        <label>選手名（必須）</label>
+        <input type="text" id="form-name" class="form-control" value="${escapeHTML(p.player_name)}" required>
+      </div>
+
+      <div class="form-group">
+        <label>魚肉・メインタグ (| 区切り)</label>
+        <input type="text" id="form-protein" class="form-control" value="${escapeHTML((p.protein_tags||[]).join('|'))}" placeholder="例: 鮭|鶏もも">
+      </div>
+
+      <div class="form-group">
+        <label>野菜タグ (| 区切り)</label>
+        <input type="text" id="form-veg" class="form-control" value="${escapeHTML((p.vegetable_tags||[]).join('|'))}" placeholder="例: キャベツ|玉ねぎ">
+      </div>
+
+      <div class="form-group">
+        <label>味付けタグ (| 区切り)</label>
+        <input type="text" id="form-seasoning" class="form-control" value="${escapeHTML((p.seasoning_tags||[]).join('|'))}" placeholder="例: 味噌|醤油">
+      </div>
+
+      <div class="form-group">
+        <label>番記者コメント（作り方など）</label>
+        <textarea id="form-comment" class="form-control">${escapeHTML(p.reporter_comment||'')}</textarea>
+      </div>
+
+      <div class="form-group">
+        <label>登板負荷</label>
+        <select id="form-workload" class="form-control">
+          <option value="敗戦処理" ${p.workload==='敗戦処理'?'selected':''}>敗戦処理</option>
+          <option value="軽い" ${p.workload==='軽い'?'selected':''}>軽い</option>
+          <option value="普通" ${p.workload==='普通'?'selected':''}>普通</option>
+          <option value="重い" ${p.workload==='重い'?'selected':''}>重い</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>調理時間 (分)</label>
+        <input type="number" id="form-time" class="form-control" value="${p.cooking_time||''}">
+      </div>
+
+      <div class="form-group">
+        <label>冷凍可否</label>
+        <select id="form-freezable" class="form-control">
+          <option value="可" ${p.freezable==='可'?'selected':''}>可</option>
+          <option value="不可" ${p.freezable==='不可'?'selected':''}>不可</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>子ども共用</label>
+        <select id="form-child" class="form-control">
+          <option value="可" ${p.child_friendly==='可'?'selected':''}>可</option>
+          <option value="要取り分け" ${p.child_friendly==='要取り分け'?'selected':''}>要取り分け</option>
+          <option value="不可" ${p.child_friendly==='不可'?'selected':''}>不可</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>登録状態</label>
+        <select id="form-status" class="form-control">
+          <option value="一軍" ${p.roster_status==='一軍'?'selected':''}>一軍 (ガチャ・通常対象)</option>
+          <option value="二軍" ${p.roster_status==='二軍'?'selected':''}>二軍 (ガチャ対象外)</option>
+          <option value="登録抹消" ${p.roster_status==='登録抹消'?'selected':''}>登録抹消 (表示・ガチャから除外)</option>
+        </select>
+      </div>
+
+      <div style="display:flex; gap:0.4rem; margin-top:1rem;">
+        <button type="submit" class="btn btn-primary">保存</button>
+        <button type="button" class="btn btn-outline" onclick="closeModal()">キャンセル</button>
+      </div>
+    </form>
+  `;
+  document.getElementById('modal').classList.add('active');
+}
+
+function savePlayerForm(e, playerId, isEdit) {
+  e.preventDefault();
+  const parseTags = (id) => document.getElementById(id).value.split('|').map(t => t.trim()).filter(Boolean);
+
+  const playerData = {
+    player_id: playerId,
+    player_name: document.getElementById('form-name').value.trim(),
+    protein_tags: parseTags('form-protein'),
+    vegetable_tags: parseTags('form-veg'),
+    seasoning_tags: parseTags('form-seasoning'),
+    reporter_comment: document.getElementById('form-comment').value,
+    workload: document.getElementById('form-workload').value,
+    cooking_time: parseInt(document.getElementById('form-time').value) || "",
+    freezable: document.getElementById('form-freezable').value,
+    child_friendly: document.getElementById('form-child').value,
+    roster_status: document.getElementById('form-status').value,
+    updated_at: new Date().toISOString()
+  };
+
+  let players = DB.getPlayers();
+  if (isEdit) {
+    const idx = players.findIndex(p => p.player_id === playerId);
+    if (idx !== -1) players[idx] = { ...players[idx], ...playerData };
+  } else {
+    playerData.created_at = new Date().toISOString();
+    players.push(playerData);
+  }
+
+  DB.setPlayers(players);
+  closeModal();
+  router('bullpen');
+}
+
+// 過去の登板登録モーダル
+function openPastRecordModal() {
+  const players = DB.getPlayers().filter(p => p.roster_status !== '登録抹消');
+  const content = document.getElementById('modal-content');
+
+  content.innerHTML = `
+    <h3 style="font-size:1.05rem; color:var(--navy); margin-bottom:0.8rem;">過去の日付で登板登録</h3>
+    <div class="form-group">
+      <label>登板日</label>
+      <input type="date" id="past-date" class="form-control" value="${getTodayStr()}">
+    </div>
+    <div class="form-group">
+      <label>選手（料理）</label>
+      <select id="past-player" class="form-control">
+        ${players.map(p => `<option value="${p.player_id}">${escapeHTML(p.player_name)}</option>`).join('')}
+      </select>
+    </div>
+    <div style="display:flex; gap:0.4rem; margin-top:1rem;">
+      <button class="btn btn-primary" onclick="submitPastRecord()">保存</button>
+      <button class="btn btn-outline" onclick="closeModal()">キャンセル</button>
+    </div>
+  `;
+  document.getElementById('modal').classList.add('active');
+}
+
+function submitPastRecord() {
+  const dateStr = document.getElementById('past-date').value;
+  const playerId = document.getElementById('past-player').value;
+  if (!dateStr || !playerId) return;
+
+  addAppearance(playerId, dateStr);
+  closeModal();
+  router('history');
+}
+
+// 初期起動
+router('home');
+</script>
+</body>
+</html>
